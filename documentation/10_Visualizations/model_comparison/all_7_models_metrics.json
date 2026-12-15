@@ -1,0 +1,184 @@
+[
+  {
+    "Model": "LightGBM",
+    "Category": "Traditional ML",
+    "CV Accuracy": 0.8768013563153433,
+    "CV ROC-AUC": 0.9221994717096644,
+    "Test Accuracy": 0.8949152542372881,
+    "Test ROC-AUC": 0.9386409973987017,
+    "Dropout Precision": 0.8774703557312253,
+    "Dropout Recall": 0.7816901408450704,
+    "Dropout F1": 0.8268156424581006,
+    "Not Dropout Precision": 0.9018987341772152,
+    "Not Dropout Recall": 0.9484193011647255,
+    "Not Dropout F1": 0.9245742092457421,
+    "Composite Score": 0.887072296121735,
+    "Train Time (s)": 2.16,
+    "Confusion Matrix": [
+      [
+        570,
+        31
+      ],
+      [
+        62,
+        222
+      ]
+    ]
+  },
+  {
+    "Model": "Weighted Ensemble",
+    "Category": "Traditional ML",
+    "CV Accuracy": 0.8784967504944899,
+    "CV ROC-AUC": 0.9248628927667285,
+    "Test Accuracy": 0.8926553672316384,
+    "Test ROC-AUC": 0.9382015889011273,
+    "Dropout Precision": 0.8764940239043825,
+    "Dropout Recall": 0.7746478873239436,
+    "Dropout F1": 0.822429906542056,
+    "Not Dropout Precision": 0.8990536277602523,
+    "Not Dropout Recall": 0.9484193011647255,
+    "Not Dropout F1": 0.9230769230769231,
+    "Composite Score": 0.8854051140985125,
+    "Train Time (s)": 113.6,
+    "Confusion Matrix": [
+      [
+        570,
+        31
+      ],
+      [
+        64,
+        220
+      ]
+    ]
+  },
+  {
+    "Model": "CatBoost",
+    "Category": "Traditional ML",
+    "CV Accuracy": 0.8765187906188189,
+    "CV ROC-AUC": 0.9216055661618836,
+    "Test Accuracy": 0.8903954802259887,
+    "Test ROC-AUC": 0.936449813690797,
+    "Dropout Precision": 0.8785425101214575,
+    "Dropout Recall": 0.7640845070422535,
+    "Dropout F1": 0.8173258003766478,
+    "Not Dropout Precision": 0.8949843260188087,
+    "Not Dropout Recall": 0.9500831946755408,
+    "Not Dropout F1": 0.9217110573042776,
+    "Composite Score": 0.8825120895427938,
+    "Train Time (s)": 95.85,
+    "Confusion Matrix": [
+      [
+        571,
+        30
+      ],
+      [
+        67,
+        217
+      ]
+    ]
+  },
+  {
+    "Model": "XGBoost",
+    "Category": "Traditional ML",
+    "CV Accuracy": 0.8762362249222945,
+    "CV ROC-AUC": 0.9222055132889112,
+    "Test Accuracy": 0.8892655367231639,
+    "Test ROC-AUC": 0.9340945841437979,
+    "Dropout Precision": 0.8604651162790697,
+    "Dropout Recall": 0.7816901408450704,
+    "Dropout F1": 0.8191881918819188,
+    "Not Dropout Precision": 0.9011164274322169,
+    "Not Dropout Recall": 0.940099833610649,
+    "Not Dropout F1": 0.9201954397394136,
+    "Composite Score": 0.8819781030978817,
+    "Train Time (s)": 14.53,
+    "Confusion Matrix": [
+      [
+        565,
+        36
+      ],
+      [
+        62,
+        222
+      ]
+    ]
+  },
+  {
+    "Model": "Logistic Regression",
+    "Category": "Traditional ML",
+    "CV Accuracy": 0.8739756993500989,
+    "CV ROC-AUC": 0.9217227361836406,
+    "Test Accuracy": 0.8915254237288136,
+    "Test ROC-AUC": 0.9339012444048651,
+    "Dropout Precision": 0.8852459016393442,
+    "Dropout Recall": 0.7605633802816901,
+    "Dropout F1": 0.8181818181818182,
+    "Not Dropout Precision": 0.8939157566302652,
+    "Not Dropout Recall": 0.9534109816971714,
+    "Not Dropout F1": 0.9227053140096618,
+    "Composite Score": 0.8817214206445259,
+    "Train Time (s)": 1.06,
+    "Confusion Matrix": [
+      [
+        573,
+        28
+      ],
+      [
+        68,
+        216
+      ]
+    ]
+  },
+  {
+    "Model": "Regularized Tabular MLP",
+    "Category": "Neural Network (PyTorch)",
+    "CV Accuracy": 0.8725628708674766,
+    "CV ROC-AUC": 0.9230167326114196,
+    "Test Accuracy": 0.8858757062146893,
+    "Test ROC-AUC": 0.9367779053689859,
+    "Dropout Precision": 0.8588235294117647,
+    "Dropout Recall": 0.7711267605633803,
+    "Dropout F1": 0.8126159554730983,
+    "Not Dropout Precision": 0.8968253968253969,
+    "Not Dropout Recall": 0.940099833610649,
+    "Not Dropout F1": 0.9179528838342811,
+    "Composite Score": 0.8797166253941339,
+    "Train Time (s)": 25.75,
+    "Confusion Matrix": [
+      [
+        565,
+        36
+      ],
+      [
+        65,
+        219
+      ]
+    ]
+  },
+  {
+    "Model": "Entity-Embedding Tabular ResNet",
+    "Category": "Neural Network (PyTorch)",
+    "CV Accuracy": 0.8697372139022322,
+    "CV ROC-AUC": 0.9151462025562105,
+    "Test Accuracy": 0.888135593220339,
+    "Test ROC-AUC": 0.9317393545967987,
+    "Dropout Precision": 0.8685258964143426,
+    "Dropout Recall": 0.7676056338028169,
+    "Dropout F1": 0.8149532710280374,
+    "Not Dropout Precision": 0.8958990536277602,
+    "Not Dropout Recall": 0.9450915141430949,
+    "Not Dropout F1": 0.9198380566801619,
+    "Composite Score": 0.8786824561466934,
+    "Train Time (s)": 44.91,
+    "Confusion Matrix": [
+      [
+        568,
+        33
+      ],
+      [
+        66,
+        218
+      ]
+    ]
+  }
+]
