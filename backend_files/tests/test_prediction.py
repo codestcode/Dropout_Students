@@ -103,6 +103,29 @@ def test_parity_with_notebook_lightgbm_and_ensemble():
                 assert data["predicted_class"] == sample["expected"][key]["predicted_class"]
 
 
+def test_parity_with_notebook_confirmed_models():
+    conf_parity_path = (
+        Path(__file__).resolve().parent.parent.parent / "traditional_ml_models" / "confirmed_parity_samples.json"
+    )
+    assert conf_parity_path.exists(), f"Missing confirmed parity samples at {conf_parity_path}"
+    samples = json.loads(conf_parity_path.read_text(encoding="utf-8"))
+
+    with TestClient(app) as client:
+        for sample in samples[:5]:
+            payload = _uci_to_api_payload(sample["features"])
+            for endpoint, key in [
+                ("/predict/confirmed/lightgbm", "confirmed_lightgbm"),
+                ("/predict/confirmed/ensemble", "confirmed_ensemble"),
+            ]:
+                resp = client.post(endpoint, json=payload)
+                assert resp.status_code == 200, resp.text
+                data = resp.json()
+                assert data["model"] == key
+                assert data["predicted_label"] in ("Graduate", "Dropout")
+                assert abs(data["dropout_probability"] - sample["expected"][key]["dropout_probability"]) < PARITY_TOLERANCE
+                assert data["predicted_class"] == sample["expected"][key]["predicted_class"]
+
+
 def test_invalid_input_returns_422():
     with TestClient(app) as client:
         # Missing required fields

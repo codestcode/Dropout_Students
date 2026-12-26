@@ -186,16 +186,20 @@ def _predict_str_folds(
     return float(np.mean(probs))
 
 
-def predict_lightgbm(uci_record: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
+def predict_lightgbm(
+    uci_record: dict[str, Any], bundle: dict[str, Any], model_name: str = "lightgbm"
+) -> dict[str, Any]:
     """Run 5-fold LightGBM inference on a single student record."""
     raw_df = pd.DataFrame([uci_record])[bundle["raw_feature_names"]]
     prob = _predict_tree_folds(
         raw_df, bundle["folds"], bundle["categorical_cols"], bundle["engineered_feature_names"]
     )
-    return _format_response("lightgbm", prob, bundle)
+    return _format_response(model_name, prob, bundle)
 
 
-def predict_ensemble(uci_record: dict[str, Any], bundle: dict[str, Any]) -> dict[str, Any]:
+def predict_ensemble(
+    uci_record: dict[str, Any], bundle: dict[str, Any], model_name: str = "ensemble"
+) -> dict[str, Any]:
     """Run 5-fold 4-model Weighted Ensemble inference on a single student record."""
     raw_df = pd.DataFrame([uci_record])[bundle["raw_feature_names"]]
     cat_cols = bundle["categorical_cols"]
@@ -210,5 +214,5 @@ def predict_ensemble(uci_record: dict[str, Any], bundle: dict[str, Any]) -> dict
         "logistic_regression": _predict_str_folds(raw_df, comps["logistic_regression"], cat_cols, eng_cols),
     }
     blended_prob = float(sum(weights[k] * comp_probs[k] for k in weights))
-    return _format_response("ensemble", blended_prob, bundle)
+    return _format_response(model_name, blended_prob, bundle)
 

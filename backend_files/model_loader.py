@@ -101,6 +101,8 @@ class ModelRegistry:
         self.bundles["tabular_resnet"] = self._load_tabular_resnet()
         self.bundles["lightgbm"] = self._load_lightgbm()
         self.bundles["ensemble"] = self._load_ensemble()
+        self.bundles["confirmed_lightgbm"] = self._load_confirmed_lightgbm()
+        self.bundles["confirmed_ensemble"] = self._load_confirmed_ensemble()
 
     def _load_lightgbm(self) -> dict[str, Any]:
         model_path = TRADITIONAL_MODELS_DIR / "lightgbm" / "model.joblib"
@@ -112,6 +114,24 @@ class ModelRegistry:
         model_path = TRADITIONAL_MODELS_DIR / "ensemble" / "ensemble_bundle.joblib"
         if not model_path.exists():
             raise FileNotFoundError(f"Weighted Ensemble artifact missing at {model_path}")
+        bundle = joblib.load(model_path)
+        # Compatibility shim if pickled with sklearn >=1.8 and loaded on sklearn 1.7.x
+        for fold in bundle.get("components", {}).get("logistic_regression", []):
+            clf = fold["model"].named_steps.get("clf")
+            if clf is not None and not hasattr(clf, "multi_class"):
+                clf.multi_class = "auto"
+        return bundle
+
+    def _load_confirmed_lightgbm(self) -> dict[str, Any]:
+        model_path = TRADITIONAL_MODELS_DIR / "confirmed_lightgbm" / "model.joblib"
+        if not model_path.exists():
+            raise FileNotFoundError(f"Confirmed LightGBM artifact missing at {model_path}")
+        return joblib.load(model_path)
+
+    def _load_confirmed_ensemble(self) -> dict[str, Any]:
+        model_path = TRADITIONAL_MODELS_DIR / "confirmed_ensemble" / "ensemble_bundle.joblib"
+        if not model_path.exists():
+            raise FileNotFoundError(f"Confirmed Ensemble artifact missing at {model_path}")
         return joblib.load(model_path)
 
     def _load_mlp(self) -> dict[str, Any]:

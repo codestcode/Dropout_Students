@@ -16,6 +16,8 @@ def test_health_endpoint():
             "tabular_resnet": True,
             "lightgbm": True,
             "ensemble": True,
+            "confirmed_lightgbm": True,
+            "confirmed_ensemble": True,
         }
 
 
@@ -24,4 +26,11 @@ def test_models_endpoint():
         response = client.get("/models")
         assert response.status_code == 200
         data = response.json()
-        assert set(data["models"]) == {"mlp", "tabular_resnet", "lightgbm", "ensemble"}
+        assert set(data["models"]) == {
+            "mlp",
+            "tabular_resnet",
+            "lightgbm",
+            "ensemble",
+            "confirmed_lightgbm",
+            "confirmed_ensemble",
+        }

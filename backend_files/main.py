@@ -65,6 +65,8 @@ def health_check() -> HealthResponse:
         "tabular_resnet": registry.is_loaded("tabular_resnet"),
         "lightgbm": registry.is_loaded("lightgbm"),
         "ensemble": registry.is_loaded("ensemble"),
+        "confirmed_lightgbm": registry.is_loaded("confirmed_lightgbm"),
+        "confirmed_ensemble": registry.is_loaded("confirmed_ensemble"),
     }
     status = "ok" if all(models_loaded.values()) else "degraded"
     return HealthResponse(status=status, models_loaded=models_loaded)
@@ -109,4 +111,34 @@ def predict_with_ensemble(payload: StudentFeaturesRequest) -> PredictionResponse
     if not registry.is_loaded("ensemble"):
         raise HTTPException(status_code=503, detail="Weighted Ensemble model is not loaded.")
     result = predict_ensemble(payload.to_uci_record(), registry.get("ensemble"))
+    return PredictionResponse(**result)
+
+
+@app.post(
+    "/predict/confirmed/lightgbm",
+    response_model=PredictionResponse,
+    tags=["Prediction — Confirmed Outcomes (Dropout vs. Graduate)"],
+)
+def predict_confirmed_with_lightgbm(payload: StudentFeaturesRequest) -> PredictionResponse:
+    """Predict Dropout vs. Graduate (3,630 confirmed students, 93.66% Test Acc) using 5-fold LightGBM."""
+    if not registry.is_loaded("confirmed_lightgbm"):
+        raise HTTPException(status_code=503, detail="Confirmed LightGBM model is not loaded.")
+    result = predict_lightgbm(
+        payload.to_uci_record(), registry.get("confirmed_lightgbm"), model_name="confirmed_lightgbm"
+    )
+    return PredictionResponse(**result)
+
+
+@app.post(
+    "/predict/confirmed/ensemble",
+    response_model=PredictionResponse,
+    tags=["Prediction — Confirmed Outcomes (Dropout vs. Graduate)"],
+)
+def predict_confirmed_with_ensemble(payload: StudentFeaturesRequest) -> PredictionResponse:
+    """Predict Dropout vs. Graduate (3,630 confirmed students, 93.80% Test Acc) using 4-model Weighted Ensemble."""
+    if not registry.is_loaded("confirmed_ensemble"):
+        raise HTTPException(status_code=503, detail="Confirmed Ensemble model is not loaded.")
+    result = predict_ensemble(
+        payload.to_uci_record(), registry.get("confirmed_ensemble"), model_name="confirmed_ensemble"
+    )
     return PredictionResponse(**result)
